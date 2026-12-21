@@ -1,8 +1,13 @@
 {
   "author": "Franco Villalba",
-  "description": "Módulo para conectarse a Radar",
+  "description": "Module for connecting to Radar",
+  "description_lang": {
+        "en": "Module to interact with Radar from Rocketbot through its REST API.",
+        "es": "Modulo para interactuar con Radar desde Rocketbot mediante API REST.",
+        "pr": "Modulo para interagir com o Radar a partir do Rocketbot por meio da API REST."
+    },
   "disclaimer": "THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "homepage": "http://rockertbot.cl",
   "linux": false,
@@ -110,6 +115,27 @@
             "css": "col-md-12"
           },
           {
+            "type": "input",
+            "placeholder": {
+                "es": "60",
+                "en": "60",
+                "pr": "60"
+            },
+            "title": {
+                "es": "Tiempo de espera opcional (segundos):",
+                "en": "Optional timeout (seconds):",
+                "pr": "Tempo de espera opcional (segundos):"
+            },
+            "description": {
+                "es": "Tiempo máximo de espera de la respuesta de Radar, en segundos. Por defecto: 60 segundos.",
+                "en": "Maximum wait time for a response from Radar, in seconds. Default: 60.",
+                "pr": "Tempo máximo de espera pela resposta do Radar, em segundos. Padrão: 60."
+            },
+            "id": "timeout",
+            "css": "col-md-12",
+            "required": false
+                    },
+            {
             "type": "input",
             "description": {
               "es": "Resultado de la conexion",
