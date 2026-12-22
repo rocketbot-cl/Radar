@@ -106,7 +106,7 @@ try:
             SetVar(var_, True)
             token = response.json()
             token = token["access_token_jwt"]
-            mod_radar_sessions[name_session] = {"token" : token, "url" : url}
+            mod_radar_sessions[name_session] = {"token" : token, "url" : url, "timeout": timeout}
 
         else:
             raise Exception("Email o Token incorrectos")
@@ -124,8 +124,12 @@ try:
 
         header = {'Content-Type': 'application/json',
                   "Authorization": f"Bearer {mod_radar_sessions[name_session]['token']}"}
-
-        response = request("GET", url+'/payout/balance', timeout=timeout, headers=header)
+        
+        timeout = mod_radar_sessions[name_session].get("timeout",
+        (DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT),
+)
+        
+        response = request("GET", mod_radar_sessions[name_session]['url']+'/payout/balance', timeout=timeout, headers=header)
 
         SetVar(var_, response.json())
 
@@ -170,6 +174,11 @@ try:
             },
             'callbackUrl': 'https://webhook.site/callbackResponse',
         }
+        
+        timeout = mod_radar_sessions[name_session].get("timeout",
+        (DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT),
+)
+        
         response = request("POST", f'{mod_radar_sessions[name_session]["url"]}'+'/payout/tef', timeout=timeout, headers=headers, json=json_data)
         SetVar(var_, response.json())
 except Exception as e:
