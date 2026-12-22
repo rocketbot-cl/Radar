@@ -4,44 +4,51 @@
 
 # Radar
   
-Módulo para conectarse a Radar  
+Module to interact with Radar from Rocketbot through its REST API.  
+
+*Read this in other languages: [English](Manual_radar.md), [Português](Manual_radar.pr.md), [Español](Manual_radar.es.md)*
   
 ![banner](imgs/Banner_radar.jpg)
-## Como instalar este módulo
+## How to install this module
   
-__Descarga__ e __instala__ el contenido en la carpeta 'modules' en la ruta de rocketbot.  
+To install the module in Rocketbot Studio, it can be done in two ways:
+1. Manual: __Download__ the .zip file and unzip it in the modules folder. The folder name must be the same as the module and inside it must have the following files and folders: \__init__.py, package.json, docs, example and libs. If you have the application open, refresh your browser to be able to use the new module.
+2. Automatic: When entering Rocketbot Studio on the right margin you will find the **Addons** section, select **Install Mods**, search for the desired module and press install.  
 
-## Descripción de los comandos
 
-### Conexion a Radar
+## Description of the commands
+
+### Connection to Radar
   
-Ingrese los datos para la conexion
-|Parámetros|Descripción|ejemplo|
+Enter the data for the connection
+|Parameters|Description|example|
 | --- | --- | --- |
-|E-mail|E-Mail del usuario|user@rocketbot.com|
-|ApiToken|Api Token para validar usuario|dc79a6bc-de3c-5bc7-a877-712bea708d8f|
-|Sesión|Nombre de la Sesión|Session|
-|Asignar resultado a Variable|Resultado de la conexion|Variable|
+|E-mail|User mail|user@rocketbot.com|
+|ApiToken|Api Token to validate user|dc79a6bc-de3c-5bc7-a877-712bea708d8f|
+|Url|URL to connect with Radar|https://api.somosradar.com/v1|
+|Session|Session Name|Session|
+|Optional timeout (seconds)|Maximum wait time for a response from Radar, in seconds. Default 60.|60|
+|Assign result to a Variable|Result of the connection|Variable|
 
-### Obtener Balance
+### Get Balance
   
-Ingrese los datos para obtener el balance
-|Parámetros|Descripción|ejemplo|
+Enter the data to obtain the balance
+|Parameters|Description|example|
 | --- | --- | --- |
-|Sesión|Nombre de la Sesión|Session|
-|Asignar resultado a Variable|Resultado de la conexion|Variable|
+|Session|Name Session|Session|
+|Assign result to a Variable|Result of the connection|Variable|
 
-### Crear Transaccion
+### create Transaction
   
-Ingrese los datos para una nueva transaccion
-|Parámetros|Descripción|ejemplo|
+Enter the data to create a new transaction
+|Parameters|Description|example|
 | --- | --- | --- |
-|RUT|Numero RUT del usuario|15380535-0|
-|Nombre|Nombre del usuario|Bruce Wayne|
-|E-mail|E-Mail del usuario|bruce@wayne.com|
-|Numero SBIF|Numero SBIF del banco del usuario|037|
-|Numero de Cuenta|Numero de la cuenta bancaria del usuario|3680210608|
-|Mensaje para el destinatario|Mensaje que sera enviado con la transaccion al destinatario|Pago correspondiente a semana 41|
-|Monto a transferir|Monto que se enviara en la transferencia|15000|
-|Sesión|Nombre de la Sesion|Session|
-|Asignar resultado a Variable|Resultado de la conexion|Variable|
+|RUT|RUT number of the user|15380535-0|
+|Name|User name|Bruce Wayne|
+|E-mail|User mail|bruce@wayne.com|
+|SBIF Number|SBIF number of the user's bank|037|
+|Account Number|User bank account number|3680210608|
+|Message to addressee|Message that will be sent with the transaction to the addressee|Pago correspondiente a semana 41|
+|Amount to transfer|Amount to be sent in the transfer|15000|
+|Session|Session Name|Session|
+|Assign result to a Variable|Result of the connection|Variable|

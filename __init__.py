@@ -26,6 +26,8 @@ Para instalar librerias se debe ingresar por terminal a la carpeta "libs"
 import json
 import requests
 import uuid
+import math
+ 
 base_path = tmp_global_obj["basepath"]
 cur_path = base_path + "modules" + os.sep + "radar" + os.sep + "libs" + os.sep
 
@@ -43,6 +45,37 @@ try:
         mod_radar_sessions = {SESSION_DEFAULT: {}}
 except NameError:
     mod_radar_sessions = {SESSION_DEFAULT: {}}
+    
+    
+DEFAULT_CONNECT_TIMEOUT = 30  # segundos para establecer la conexión
+DEFAULT_READ_TIMEOUT = 60     # segundos para esperar la respuesta
+
+
+def to_seconds(value, default):
+    
+    if value in (None, ""):
+        return default
+   
+    try:
+        value = float(value)
+    except (ValueError):
+        raise Exception("The timeout must be a number of seconds.")
+    
+    if not math.isfinite(value) or value <= 0:
+        raise Exception("The timeout must be a positive number of seconds.")
+    return value
+
+
+def request(method, url, timeout, **kwargs):
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect to Radar within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Radar did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as e:
+        raise Exception(f"Connection error with Radar: {e}")
+    
 
 
 module = GetParams("module")
@@ -56,12 +89,13 @@ try:
         apitoken = GetParams("apitoken")
         name_session = GetParams("session")
         url = GetParams("url")
+        timeout = (DEFAULT_CONNECT_TIMEOUT, to_seconds(GetParams("timeout"), DEFAULT_READ_TIMEOUT))
         if not url:
             url = "https://api.somosradar.com/v1"
         json_data = {"email": email, "apiToken": apitoken}
         header = {'Content-Type': 'application/json'}
-        response = requests.post(
-            url+'/loginToken', json=json_data, headers=header)
+        
+        response = request("POST", url+'/loginToken', timeout=timeout, json=json_data, headers=header)
 
         if response.status_code == 200:
             if name_session is None:
@@ -72,7 +106,7 @@ try:
             SetVar(var_, True)
             token = response.json()
             token = token["access_token_jwt"]
-            mod_radar_sessions[name_session] = {"token" : token, "url" : url}
+            mod_radar_sessions[name_session] = {"token" : token, "url" : url, "timeout": timeout}
 
         else:
             raise Exception("Email o Token incorrectos")
@@ -90,8 +124,12 @@ try:
 
         header = {'Content-Type': 'application/json',
                   "Authorization": f"Bearer {mod_radar_sessions[name_session]['token']}"}
-        response = requests.get(
-            url+'/payout/balance', headers=header)
+        
+        timeout = mod_radar_sessions[name_session].get("timeout",
+        (DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT),
+)
+        
+        response = request("GET", mod_radar_sessions[name_session]['url']+'/payout/balance', timeout=timeout, headers=header)
 
         SetVar(var_, response.json())
 
@@ -136,8 +174,12 @@ try:
             },
             'callbackUrl': 'https://webhook.site/callbackResponse',
         }
-        response = requests.post(
-            f'{mod_radar_sessions[name_session]["url"]}'+'/payout/tef', headers=headers, json=json_data)
+        
+        timeout = mod_radar_sessions[name_session].get("timeout",
+        (DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT),
+)
+        
+        response = request("POST", f'{mod_radar_sessions[name_session]["url"]}'+'/payout/tef', timeout=timeout, headers=headers, json=json_data)
         SetVar(var_, response.json())
 except Exception as e:
     print("\x1B[" + "31;40mAn error occurred\x1B[" + "0m")
